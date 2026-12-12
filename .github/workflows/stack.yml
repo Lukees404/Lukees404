@@ -1,7 +1,7 @@
 name: atualizar stack e nota
 on:
   schedule:
-    - cron: "0 9 * * *"   # todo dia, 05:00 em Manaus (06:00 em Brasília)
+    - cron: "*/5 * * * *"   # a cada 5 min (mínimo do GitHub; pode atrasar em horário de pico)
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,4 +20,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/stack.gif assets/stack_m.gif
           git diff --cached --quiet || git commit -m "chore: atualiza stack e nota do perfil"
-          git pull --rebase && git push
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep $((i*7)); done; exit 1
