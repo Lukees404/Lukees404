@@ -1,0 +1,9 @@
+{
+  "redes": [
+    {"rede": "linkedin",  "url": "https://www.linkedin.com/in/pedro-paulo-margarido", "texto": "in/pedro-paulo-margarido"},
+    {"rede": "instagram", "url": "https://www.instagram.com/lukees6767/",            "texto": "@lukees6767"},
+    {"rede": "x",         "url": "https://x.com/Lukees404",                          "texto": "@Lukees404"},
+    {"rede": "discord",   "url": "https://discord.com/users/598257432925306882",     "texto": "lukees404"},
+    {"rede": "spotify",   "url": "https://open.spotify.com/user/5ncyi05u6z9eisn8uju8s37x", "texto": "spotify"}
+  ]
+}

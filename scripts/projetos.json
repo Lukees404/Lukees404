@@ -1,0 +1,8 @@
+{
+  "descricoes": {
+    "AmazoTrack/amazotrack-backend": "API do sistema de rastreio de resíduos do PIM",
+    "AmazoTrack/amazotrack-frontend": "painel web do rastreio de resíduos do PIM"
+  },
+  "imagens": {},
+  "max": 6
+}

@@ -1,0 +1,23 @@
+name: atualizar stack e nota
+on:
+  schedule:
+    - cron: "0 9 * * *"   # todo dia, 05:00 em Manaus (06:00 em Brasília)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2
+      - run: pip install pillow cairosvg simpleicons==7.21.0
+      - run: python scripts/stack.py Lukees404 assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stack.gif assets/stack_m.gif
+          git diff --cached --quiet || git commit -m "chore: atualiza stack e nota do perfil"
+          git pull --rebase && git push

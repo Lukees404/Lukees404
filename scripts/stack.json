@@ -1,0 +1,5 @@
+{
+  "incluir": ["TypeScript", "JavaScript", "react", "node", "express", "prisma", "postgres", "tailwind", "vite", "docker"],
+  "excluir": [],
+  "max": 10
+}
