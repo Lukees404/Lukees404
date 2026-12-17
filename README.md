@@ -25,8 +25,9 @@
 
 <!-- projetos:inicio -->
 <p align="center">
-<a href="https://github.com/AmazoTrack/amazotrack-backend"><picture><source media="(max-width: 600px)" srcset="./assets/projetos/pin_1_m.gif"><img src="./assets/projetos/pin_1.gif" width="48%" alt="AmazoTrack/amazotrack-backend: API do sistema de rastreio de resíduos do PIM"></picture></a>
-<a href="https://github.com/AmazoTrack/amazotrack-frontend"><picture><source media="(max-width: 600px)" srcset="./assets/projetos/pin_2_m.gif"><img src="./assets/projetos/pin_2.gif" width="48%" alt="AmazoTrack/amazotrack-frontend: painel web do rastreio de resíduos do PIM"></picture></a>
+<a href="https://github.com/Lukees404/Lukees404"><picture><source media="(max-width: 600px)" srcset="./assets/projetos/pin_1_m.gif"><img src="./assets/projetos/pin_1.gif" width="48%" alt="Lukees404/Lukees404: "></picture></a>
+<a href="https://github.com/Lukees404/uroginecologia-em-dia"><picture><source media="(max-width: 600px)" srcset="./assets/projetos/pin_2_m.gif"><img src="./assets/projetos/pin_2.gif" width="48%" alt="Lukees404/uroginecologia-em-dia: Portal de referência em Uroginecologia para profissionais de saúde"></picture></a>
+<a href="https://github.com/Lukees404/HealthTech-Clinic-Management"><picture><source media="(max-width: 600px)" srcset="./assets/projetos/pin_3_m.gif"><img src="./assets/projetos/pin_3.gif" width="48%" alt="Lukees404/HealthTech-Clinic-Management: "></picture></a>
 </p>
 <!-- projetos:fim -->
 
