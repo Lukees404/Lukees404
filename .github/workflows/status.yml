@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-jetbrains-mono
-      - run: pip install pillow
+      - run: pip install pillow numpy
       - run: python scripts/status.py Lukees404 assets/status.gif
         env:
           MONO_FONT: /usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf

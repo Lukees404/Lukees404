@@ -18,7 +18,8 @@ def get(url):
 # ------------------------------------------------------------------ dados
 page=open(sys.argv[4],encoding='utf-8').read() if len(sys.argv)>4 else get(f'https://github.com/{USER}').decode('utf-8')
 repos=[]
-for li in re.findall(r'<li[^>]*pinned-item-list-item.*?</li>',page,re.S):
+OCT={'stargazers':'star','forks':'repo-forked'}
+for li in re.findall(r'<li\b[^>]*>(?:(?!</li>).)*?pinned-item-list-item.*?</li>',page,re.S):   # a classe pode estar no <li> ou numa <div> dentro dele
     m=re.search(r'href="(?:https://github\.com)?/([\w.-]+/[\w.-]+)"[^>]*>\s*<span class="owner',li) or re.search(r'href="(?:https://github\.com)?/([\w.-]+/[\w.-]+)"',li)
     full=m.group(1) if m else None
     if not full:   # repo do próprio usuário aparece sem o "dono/"
@@ -26,10 +27,11 @@ for li in re.findall(r'<li[^>]*pinned-item-list-item.*?</li>',page,re.S):
     if not full: continue
     desc=re.search(r'pinned-item-desc[^>]*>(.*?)</p>',li,re.S); desc=html.unescape(re.sub('<[^>]+>','',desc.group(1))).strip() if desc else ''
     lang=re.search(r'itemprop="programmingLanguage">([^<]+)<',li)
-    num=lambda k: int((re.search(rf'/{k}"[^>]*>.*?</svg>\s*([\d,.k]+)',li,re.S) or [None,'0'])[1].replace(',','').replace('.','').replace('k','000'))
+    num=lambda k: int((re.search(rf'/{k}"[^>]*>.*?</svg>\s*([\d,.k]+)',li,re.S) or re.search(rf'octicon-{OCT[k]}".*?</svg>\s*([\d,.k]+)',li,re.S) or [None,'0'])[1].replace(',','').replace('.','').replace('k','000'))
     repos.append(dict(full=full,desc=desc or CFG.get('descricoes',{}).get(full,''),lang=lang.group(1) if lang else '',
                       stars=num('stargazers'),forks=num('forks')))
 repos=repos[:CFG.get('max',6)]
+if not repos: sys.exit('nenhum repositório fixado encontrado no perfil (o HTML do GitHub mudou?)')
 DEPS={'react':'react','next':'next','vue':'vue','svelte':'svelte','express':'express','@nestjs/core':'nest','@prisma/client':'prisma',
       'prisma':'prisma','pg':'pg','mongoose':'mongo','tailwindcss':'tailwind','vite':'vite','zod':'zod','jsonwebtoken':'jwt',
       'socket.io':'socket.io','recharts':'recharts','vitest':'vitest','jest':'jest','electron':'electron','fastify':'fastify'}
